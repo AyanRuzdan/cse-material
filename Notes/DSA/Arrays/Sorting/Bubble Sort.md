@@ -68,3 +68,56 @@ int main()
 }
 ```
 ## Approach 2 (Optimized Bubble Sort)
+In the standard Bubble Sort, the outer loop always completes all passes even if the array becomes sorted early.
+
+We can optimize it by introducing a `swapped` boolean flag:
+- Before each pass, set `swapped = false`.
+- If any adjacent elements are swapped during the inner loop, set `swapped = true`.
+- If `swapped` is still `false` at the end of a pass, the array is already sorted, so we `break` out of the loop early.
+
+- **Best Case Time Complexity:** $O(n)$ (when the array is already sorted)
+- **Average / Worst Case Time Complexity:** $O(n^2)$
+- **Space Complexity:** $O(1)$
+
+### Code
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+void bubbleSortOptimized(int arr[], int size)
+{
+    for (int i = 0; i < size - 1; i++)
+    {
+        bool swapped = false;
+        for (int j = 0; j < size - i - 1; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                swap(arr[j], arr[j + 1]);
+                swapped = true;
+            }
+        }
+        // If no two elements were swapped, the array is already sorted
+        if (!swapped)
+            break;
+    }
+}
+
+void printArray(int arr[], int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        cout << arr[i] << " ";
+    }
+}
+
+int main()
+{
+    int arr[] = {7, 8, 3, 9, 1, 3};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    bubbleSortOptimized(arr, n);
+    cout << "Sorted array is : ";
+    printArray(arr, n);
+    return 0;
+}
+```
